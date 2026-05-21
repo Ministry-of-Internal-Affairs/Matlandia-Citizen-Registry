@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Matlandia Citizen Registry</title>
+
+    <style>
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #081426, #10284a);
+            font-family: Arial, sans-serif;
+            color: white;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            min-height: 100vh;
+        }
+
+        .container {
+
+            width: 90%;
+            max-width: 700px;
+
+            background: rgba(17, 31, 56, 0.95);
+
+            border-radius: 20px;
+
+            padding: 35px;
+
+            box-shadow: 0 0 30px rgba(0,0,0,0.5);
+
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+
+        h1 {
+            text-align: center;
+            color: gold;
+            margin-bottom: 5px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #d4dae5;
+            font-weight: normal;
+            margin-top: 0;
+            margin-bottom: 30px;
+        }
+
+        form {
+
+            display: flex;
+            flex-direction: column;
+
+            gap: 15px;
+        }
+
+        input {
+
+            padding: 14px;
+
+            border-radius: 10px;
+
+            border: none;
+
+            font-size: 15px;
+
+            background: #edf1f7;
+        }
+
+        button {
+
+            padding: 14px;
+
+            border: none;
+
+            border-radius: 10px;
+
+            background: gold;
+
+            color: black;
+
+            font-weight: bold;
+
+            font-size: 15px;
+
+            cursor: pointer;
+
+            transition: 0.2s;
+        }
+
+        button:hover {
+            transform: scale(1.02);
+        }
+
+        .result {
+
+            margin-top: 30px;
+
+            background: rgba(255,255,255,0.05);
+
+            border-radius: 12px;
+
+            padding: 25px;
+
+            line-height: 1.8;
+        }
+
+        .valid {
+
+            color: #79ff9b;
+
+            text-align: center;
+        }
+
+        .invalid {
+
+            color: #ff7070;
+
+            text-align: center;
+
+            margin-top: 20px;
+        }
+
+        b {
+            color: gold;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Republic of Matlandia</h1>
+    <h2>Citizen Registry Verification System</h2>
+
+    <form method="POST">
+
+        <input
+            type="text"
+            name="registration_number"
+            placeholder="Registration Number"
+            required
+        >
+
+        <input
+            type="text"
+            name="citizen_id"
+            placeholder="Citizen ID Code"
+            required
+        >
+
+        <button type="submit">
+            Verify Identity
+        </button>
+
+    </form>
+
+    {% if citizen %}
+
+    <div class="result">
+
+        <h3 class="valid">
+            IDENTITY VERIFIED
+        </h3>
+
+        <p><b>Registration Number:</b> {{ citizen.registration_number }}</p>
+
+        <p><b>Citizen ID:</b> {{ citizen.citizen_id }}</p>
+
+        <p><b>Name:</b> {{ citizen.name }}</p>
+
+        <p><b>Date of Birth:</b> {{ citizen.date_of_birth }}</p>
+
+        <p><b>Sex:</b> {{ citizen.sex }}</p>
+
+        <p><b>Residence:</b> {{ citizen.residence }}</p>
+
+        <p><b>Country and Place of Birth:</b> {{ citizen.country_and_place_of_birth }}</p>
+
+        <p><b>Status:</b> {{ citizen.status }}</p>
+
+        <p><b>Issued:</b> {{ citizen.issued }}</p>
+
+        <p><b>Expires:</b> {{ citizen.expires }}</p>
+
+    </div>
+
+    {% endif %}
+
+    {% if error %}
+
+        <h3 class="invalid">
+            {{ error }}
+        </h3>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>

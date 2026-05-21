@@ -1,0 +1,14 @@
+[
+    {
+        "registration_number": "000000001",
+        "citizen_id": "MTL-000001",
+        "name": "Mateja Đorđević",
+        "date_of_birth": "26/08/2011",
+        "sex": "Muški",
+        "residence": "Republika Srbija, Beograd",
+        "country_and_place_of_birth": "Republika Srbija, Beograd",
+        "status": "Active Citizen",
+        "issued": "21/05/2026",
+        "expires": "21/05/2031"
+    }
+]
